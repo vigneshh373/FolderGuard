@@ -241,6 +241,74 @@ Useful contributions include:
 
 Please do not submit changes that claim security guarantees without reproducible tests.
 
+## Code Signing Policy
+
+### Current Signing Status
+
+FolderGuard v1.3.1 is currently unsigned.
+
+The project intends to apply for the SignPath Foundation Open Source Code Signing program. The application has not yet been approved, and no SignPath signing certificate or signing service is currently configured.
+
+Until signing is configured, Windows releases will remain unsigned.
+
+### Project Responsibilities
+
+FolderGuard is maintained by one project maintainer.
+
+| Role | Responsibility |
+|---|---|
+| Author | Maintains the source code and prepares project changes. |
+| Reviewer | Reviews external contributions before they are merged. |
+| Approver | Responsible for reviewing release-signing requests, subject to SignPath's requirements. |
+
+The final role arrangement will be confirmed with SignPath Foundation if the application is accepted.
+
+### Signing Requirements
+
+If accepted into the program:
+
+- Only binaries built from the official FolderGuard source repository will be submitted for signing.
+- Release builds must be traceable to their source revision.
+- External contributions must be reviewed before merging.
+- Signing requests will follow the required approval process.
+- Signing credentials and certificates will not be committed to this repository.
+
+## Privacy Policy
+
+FolderGuard is designed to operate locally on the user's Windows computer.
+
+### Information Stored Locally
+
+FolderGuard stores information required for its functionality, including:
+
+- Paths of folders selected for protection.
+- Password verification hashes and cryptographic salts.
+- Original Windows folder permission information.
+- Folder protection states and timestamps.
+- Recovery journals and diagnostic logs.
+
+### Password Security
+
+FolderGuard does not store plaintext passwords.
+
+Password verification uses PBKDF2-HMAC-SHA256 with individual cryptographic salts.
+
+Application configuration is protected using Windows Data Protection API (DPAPI).
+
+### Data Storage
+
+Application configuration, permission backups, recovery journals and diagnostic logs are stored locally in:
+
+`%ProgramData%\FolderGuard`
+
+### Network Communication
+
+The FolderGuard 1.3.1 source code contains no implemented telemetry, analytics, automatic update-checking or external data-transmission functionality.
+
+### User Privacy
+
+FolderGuard does not intentionally upload protected folder contents or application configuration to external services.
+
 ## License
 
 FolderGuard is licensed under the MIT License.

@@ -49,7 +49,7 @@ The `win-x64` release is intended for 64-bit Windows. The self-contained build i
 ## Requirements
 
 - Windows 10 version 1809 or later, or Windows 11.
-- An account that is a member of the local Administrators group; Windows displays a UAC elevation prompt.
+- Administrator privileges are required. Windows may request administrator credentials through UAC.
 - A supported NTFS or ReFS volume for the folder being protected.
 - The published self-contained executable does not require a separate .NET runtime.
 
@@ -141,6 +141,22 @@ Do not manually delete or modify this directory while folders are protected. The
 
 Keep a separate backup of important files. FolderGuard is not a backup application.
 
+## Uninstallation
+
+FolderGuard does not use a traditional installer.
+
+Before removing the application:
+
+1. Open FolderGuard.
+2. Unlock and remove protection from each protected folder.
+3. Confirm that the original folder permissions have been restored.
+4. Close FolderGuard.
+5. Remove the extracted application folder.
+
+Do not delete `%ProgramData%\FolderGuard` while protected folders still depend on its configuration and permission backups.
+
+Keep backups of important files before performing recovery or removal operations.
+
 ## Build from source
 
 ### Install tools
@@ -210,8 +226,7 @@ The exact contents may evolve as the project is maintained. Refer to the reposit
 - The password protects FolderGuard's unlock workflow; it is not used as an encryption key for the folder contents.
 - DPAPI protection of the configuration file does not encrypt the protected folder's files.
 - Explicit permissions on individual child files or folders may affect the effective access result. Test folders with unusual or custom permission layouts carefully.
-- A local administrator with sufficient privileges may be able to take ownership or modify permissions.
-- The application requires elevated permissions to manage folder security descriptors.
+- Administrator privileges are required. Windows may request administrator credentials through UAC.
 - Do not rely on FolderGuard as the only protection for sensitive information. Use an appropriate full-disk or file-encryption solution where confidentiality is required.
 
 FolderGuard is an early-stage utility, not a professionally audited security product. Do not treat it as a security boundary against a determined local administrator or someone with physical access to the storage device.
@@ -253,15 +268,15 @@ Until signing is configured, Windows releases will remain unsigned.
 
 ### Project Responsibilities
 
-FolderGuard is maintained by one project maintainer.
+FolderGuard is currently maintained by one person.
 
-| Role | Responsibility |
-|---|---|
-| Author | Maintains the source code and prepares project changes. |
-| Reviewer | Reviews external contributions before they are merged. |
-| Approver | Responsible for reviewing release-signing requests, subject to SignPath's requirements. |
+| Role | Member | Responsibility |
+|---|---|---|
+| Author | [Vignesh](https://github.com/vigneshh373) | Maintains the source code and prepares project changes. |
+| Reviewer | [Vignesh](https://github.com/vigneshh373) | Reviews contributions submitted by external contributors before merging. |
+| Approver | [Vignesh](https://github.com/vigneshh373) | Reviews and approves release-signing requests, subject to SignPath's requirements. |
 
-The final role arrangement will be confirmed with SignPath Foundation if the application is accepted.
+The project currently has one maintainer. This role arrangement will be confirmed with SignPath Foundation during the application process.
 
 ### Signing Requirements
 
@@ -303,11 +318,17 @@ Application configuration, permission backups, recovery journals and diagnostic 
 
 ### Network Communication
 
-The FolderGuard 1.3.1 source code contains no implemented telemetry, analytics, automatic update-checking or external data-transmission functionality.
+A review of the FolderGuard 1.3.1 source code found no implemented telemetry, analytics, automatic update-checking or external data-transmission functionality.
+
+This statement describes the reviewed source code and is not an independent audit of runtime network traffic or third-party components.
 
 ### User Privacy
 
 FolderGuard does not intentionally upload protected folder contents or application configuration to external services.
+
+### SignPath Privacy Statement
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 
 ## License
 

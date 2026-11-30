@@ -242,52 +242,6 @@ FolderGuard is an early-stage utility, not a professionally audited security pro
 
 If a folder contains important data and its access state is unexpected, stop experimenting and make sure you have a separate backup before attempting permission recovery.
 
-## Contributing and development
-
-FolderGuard began as an idea translated into an application with AI assistance. The project is now being used as a learning exercise in understanding, testing, documenting, and maintaining a real codebase.
-
-Useful contributions include:
-
-- Reproducible bug reports with Windows version and steps.
-- Documentation corrections.
-- UI and accessibility improvements.
-- Automated tests for non-destructive logic.
-- Review of error handling and recovery behaviour.
-
-Please do not submit changes that claim security guarantees without reproducible tests.
-
-## Code Signing Policy
-
-### Current Signing Status
-
-FolderGuard v1.3.1 is currently unsigned.
-
-The project intends to apply for the SignPath Foundation Open Source Code Signing program. The application has not yet been approved, and no SignPath signing certificate or signing service is currently configured.
-
-Until signing is configured, Windows releases will remain unsigned.
-
-### Project Responsibilities
-
-FolderGuard is currently maintained by one person.
-
-| Role | Member | Responsibility |
-|---|---|---|
-| Author | [Vignesh](https://github.com/vigneshh373) | Maintains the source code and prepares project changes. |
-| Reviewer | [Vignesh](https://github.com/vigneshh373) | Reviews contributions submitted by external contributors before merging. |
-| Approver | [Vignesh](https://github.com/vigneshh373) | Reviews and approves release-signing requests, subject to SignPath's requirements. |
-
-The project currently has one maintainer. This role arrangement will be confirmed with SignPath Foundation during the application process.
-
-### Signing Requirements
-
-If accepted into the program:
-
-- Only binaries built from the official FolderGuard source repository will be submitted for signing.
-- Release builds must be traceable to their source revision.
-- External contributions must be reviewed before merging.
-- Signing requests will follow the required approval process.
-- Signing credentials and certificates will not be committed to this repository.
-
 ## Privacy Policy
 
 FolderGuard is designed to operate locally on the user's Windows computer.
